@@ -34,8 +34,8 @@ public class StorageContainer implements ContainerListener {
 			for (int i = 0; i < tag.size(); i++) {
 				this.container.setItem(i, tag.get(i));
 			}
+			container.addListener(this);
 		}
-		container.addListener(this);
 		return container;
 	}
 

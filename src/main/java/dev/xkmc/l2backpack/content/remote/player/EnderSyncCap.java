@@ -47,7 +47,7 @@ public class EnderSyncCap extends PlayerCapabilityTemplate<EnderSyncCap> {
 			ItemStack stack = player.getEnderChestInventory().getItem(i);
 			if (!stack.isEmpty())
 				NeoForge.EVENT_BUS.post(new EnderTickEvent(sp, stack, i));
-			if (!ItemStack.isSameItemSameComponents(stack, clientEnderInv.get(i))) {
+			if (!ItemStack.matches(stack, clientEnderInv.get(i))) {
 				clientEnderInv.set(i, stack.copy());
 				changes.add(Pair.of(i, stack));
 			}

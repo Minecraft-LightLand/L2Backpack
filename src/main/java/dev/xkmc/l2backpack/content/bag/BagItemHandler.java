@@ -29,6 +29,7 @@ public record BagItemHandler(AbstractBag bag, ItemStack bagStack) implements IIt
 
 	@Override
 	public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
+		if (stack.isEmpty()) return ItemStack.EMPTY;
 		var list = bag.getContent(bagStack);
 		if (list.get(slot).isEmpty()) {
 			if (!simulate) {

@@ -67,7 +67,7 @@ public abstract class BaseBagItem extends Item implements ContentTransfer.Quad, 
 		LootParams.Builder builder = new LootParams.Builder(sl);
 		builder.withLuck(player.getLuck()).withParameter(LootContextParams.THIS_ENTITY, player);
 		BaseBagItem bag = (BaseBagItem) stack.getItem();
-		Container cont = new SimpleContainer(bag.getRows(stack));
+		Container cont = new SimpleContainer(bag.getInvSize(stack));
 		loottable.fill(cont, builder.create(LootContextParamSets.EMPTY), seed);
 		List<ItemStack> list = new ArrayList<>();
 		for (int i = 0; i < cont.getContainerSize(); i++) {

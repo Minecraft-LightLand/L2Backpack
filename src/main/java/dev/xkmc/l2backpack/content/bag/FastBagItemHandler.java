@@ -27,6 +27,7 @@ public record FastBagItemHandler(AbstractBag bag, ItemStack bagStack,
 
 	@Override
 	public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
+		if (stack.isEmpty()) return ItemStack.EMPTY;
 		if (list.get(slot).isEmpty()) {
 			if (!simulate) {
 				list.set(slot, stack.copyWithCount(1));

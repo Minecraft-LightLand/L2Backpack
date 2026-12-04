@@ -42,7 +42,7 @@ public class DrawerHandler implements IDrawerHandler {
 		if (stack.isEmpty()) {
 			return ItemStack.EMPTY;
 		}
-		int max = stacking * stack.getMaxStackSize();
+		int max = BaseDrawerItem.STACKING * stacking * stack.getMaxStackSize();
 		if (count >= max) {
 			return stack;
 		}
@@ -96,7 +96,7 @@ public class DrawerHandler implements IDrawerHandler {
 
 	@Override
 	public int getSlotLimit(int slot) {
-		return stacking * item.getMaxStackSize();
+		return BaseDrawerItem.STACKING * stacking * item.getMaxStackSize();
 	}
 
 	@Override

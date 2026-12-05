@@ -69,8 +69,8 @@ public class DrawerBlock implements UseItemOnBlockMethod, GetBlockItemBlockMetho
 	public void setPlacedBy(Level level, BlockPos pos, BlockState blockState, @Nullable LivingEntity livingEntity, ItemStack stack) {
 		BlockEntity blockentity = level.getBlockEntity(pos);
 		if (blockentity instanceof DrawerBlockEntity chest) {
-			chest.handler.count = DrawerItem.getCount(stack);
 			chest.handler.item = LBItems.DRAWER.get().getDrawerContent(stack);
+			chest.handler.count = chest.handler.item.isEmpty() ? 0 : DrawerItem.getCount(stack);
 			chest.handler.config = PickupConfig.get(stack);
 			chest.handler.stacking = LBItems.DC_DRAWER_STACKING.getOrDefault(stack, 1);
 		}

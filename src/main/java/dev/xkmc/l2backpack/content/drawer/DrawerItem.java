@@ -55,6 +55,10 @@ public class DrawerItem extends BlockItem implements BaseDrawerItem, ContentTran
 			drawer.remove(LBItems.DC_DRAWER_STACK);
 			drawer.remove(LBItems.DC_DRAWER_COUNT);
 		} else {
+			// content may have gone missing (e.g. removed mod), leaving a stale count behind
+			ItemStack old = getDrawerContent(drawer);
+			if (old.isEmpty() || !ItemStack.isSameItemSameComponents(old, item))
+				setCount(drawer, 0);
 			LBItems.DC_DRAWER_STACK.set(drawer, new DCStack(item.copyWithCount(1)));
 		}
 	}
@@ -88,8 +92,6 @@ public class DrawerItem extends BlockItem implements BaseDrawerItem, ContentTran
 			ContentTransfer.onExtract(player, max, drawer);
 		} else {
 			ItemStack item = getDrawerContent(drawer);
-			int count = getCount(drawer);
-			int max = getStacking(drawer, item);
 			boolean perform = !canSetNewItem(drawer);
 			if (!perform) {
 				item = ContentTransfer.filterMaxItem(new InvWrapper(player.getInventory()));
@@ -99,6 +101,8 @@ public class DrawerItem extends BlockItem implements BaseDrawerItem, ContentTran
 				}
 			}
 			if (perform) {
+				int count = getCount(drawer);
+				int max = getStacking(drawer, item);
 				int ext = BaseDrawerItem.loadFromInventory(max, count, item, player);
 				count += ext;
 				setCount(drawer, count);
@@ -153,7 +157,7 @@ public class DrawerItem extends BlockItem implements BaseDrawerItem, ContentTran
 
 	@Override
 	public void insert(ItemStack drawer, ItemStack stack, @Nullable Player player) {
-		int count = getCount(drawer);
+		int count = canSetNewItem(drawer) ? 0 : getCount(drawer);
 		int allow = Math.min(getStacking(drawer, stack) - count, stack.getCount());
 		setCount(drawer, count + allow);
 		stack.shrink(allow);
@@ -225,7 +229,7 @@ public class DrawerItem extends BlockItem implements BaseDrawerItem, ContentTran
 
 	@Override
 	public void mergeStack(ItemStack drawer, ItemStack stack) {
-		int count = getCount(drawer);
+		int count = canSetNewItem(drawer) ? 0 : getCount(drawer);
 		int allow = Math.min(getStacking(drawer, stack) - count, stack.getCount());
 		setCount(drawer, count + allow);
 		stack.shrink(allow);

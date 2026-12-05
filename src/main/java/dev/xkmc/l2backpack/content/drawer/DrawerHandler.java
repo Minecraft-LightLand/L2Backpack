@@ -43,10 +43,8 @@ public class DrawerHandler implements IDrawerHandler {
 			return ItemStack.EMPTY;
 		}
 		int max = BaseDrawerItem.STACKING * stacking * stack.getMaxStackSize();
-		if (count >= max) {
-			return stack;
-		}
 		if (item.isEmpty()) {
+			// count may be left over from a content item that no longer exists
 			int toInsert = Math.min(max, stack.getCount());
 			if (!simulate) {
 				item = stack.copyWithCount(1);
@@ -59,6 +57,9 @@ public class DrawerHandler implements IDrawerHandler {
 			ItemStack ans = stack.copy();
 			ans.setCount(stack.getCount() - toInsert);
 			return ans;
+		}
+		if (count >= max) {
+			return stack;
 		}
 		if (!ItemStack.isSameItemSameComponents(item, stack)) {
 			return stack;

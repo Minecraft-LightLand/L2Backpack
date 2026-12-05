@@ -157,7 +157,7 @@ dependencies {
     implementation "dev.xkmc:l2core:${l2core_ver}"
     implementation "dev.xkmc:l2tabs:${l2tabs_ver}"
     implementation "dev.xkmc:l2menustacker:${l2menustacker_ver}"
-    implementation "dev.xkmc:l2library:${l2library_ver}"
+    implementation "dev.xkmc:l2library:${l2library_ver}-slim"
     implementation "dev.xkmc:l2damagetracker:${l2damagetracker_ver}"
     implementation "dev.xkmc:mob_weapon_api:${mob_weapon_api_ver}"
     implementation "dev.xkmc:modulargolems:${modulargolems_ver}"
@@ -176,7 +176,7 @@ dependencies {
     implementation "curse.maven:geckolib-388172:6027599"
     implementation "curse.maven:playeranimator-658587:6024462"
     implementation "curse.maven:irons-spells-n-spellbooks-855414:6282642"
-    implementation "curse.maven:gateways-to-eternity-417802:6926284"
+    compileOnly "curse.maven:gateways-to-eternity-417802:6926284"
 
     implementation "curse.maven:sophisticated-backpacks-422301:7329574"
     implementation "curse.maven:sophisticated-core-618298:7337954"

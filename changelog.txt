@@ -1,3 +1,8 @@
+3.1.6
+- fix storage limit of placed drawer
+- fix dimensional backpack lag
+- fix dimensional backpack emptied when some item no longer exist (deleted mod, etc)
+
 3.1.5
 - Fix client log spam for Jade - ModularGolem - L2Backpack soft crash
 

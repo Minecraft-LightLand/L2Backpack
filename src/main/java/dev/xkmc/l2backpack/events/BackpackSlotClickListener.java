@@ -3,6 +3,7 @@ package dev.xkmc.l2backpack.events;
 import dev.xkmc.l2backpack.compat.CuriosCompat;
 import dev.xkmc.l2backpack.content.bag.AbstractBag;
 import dev.xkmc.l2backpack.content.capability.PickupBagItem;
+import dev.xkmc.l2backpack.content.common.BagSlot;
 import dev.xkmc.l2backpack.content.common.BaseBagItem;
 import dev.xkmc.l2backpack.content.drawer.BaseDrawerItem;
 import dev.xkmc.l2backpack.content.remote.dimensional.DimensionalItem;
@@ -96,6 +97,9 @@ public class BackpackSlotClickListener extends WritableStackClickHandler {
 		if (carried.getItem() instanceof IBagTool tool) {
 			if (stack.getItem() instanceof PickupBagItem) {
 				tool.click(carried, stack);
+				if (slot instanceof BagSlot) {
+					slot.set(stack);
+				}
 				if (player.isCreative() && player.containerMenu.containerId == 0)
 					L2Backpack.HANDLER.toClientPlayer(new CreativeSetCarryToClient(carried), player);
 				return;

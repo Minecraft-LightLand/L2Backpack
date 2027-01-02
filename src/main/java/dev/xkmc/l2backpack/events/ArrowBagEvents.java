@@ -23,8 +23,12 @@ public class ArrowBagEvents {
 
 	@SubscribeEvent
 	public static void onProjectileSearch(LivingGetProjectileEvent event) {
-		if (!(event.getProjectileWeaponItemStack().getItem() instanceof ProjectileWeaponItem weapon)) return;
-		ArrowFindEvent finder = new ArrowFindEvent(event.getProjectileWeaponItemStack(), weapon, event.getEntity());
+		var stack = event.getProjectileWeaponItemStack();
+		if (!(stack.getItem() instanceof ProjectileWeaponItem weapon)) return;
+		var le = event.getEntity();
+		var heldPred = weapon.getSupportedHeldProjectiles(stack);
+		if (heldPred.test(le.getMainHandItem()) || heldPred.test(le.getOffhandItem())) return;
+		ArrowFindEvent finder = new ArrowFindEvent(stack, weapon, event.getEntity());
 		NeoForge.EVENT_BUS.post(finder);
 		var arrow = finder.arrow;
 		if (arrow != null) {
